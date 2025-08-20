@@ -1,0 +1,22 @@
+.slide img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  
+  .next-btn,
+  .prev-btn {
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    border: none;
+    padding: 0.5em 1em;
+    cursor: pointer;
+    font-size: 1.2rem;
+  }
+  
+  .next-btn:hover,
+  .prev-btn:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+  

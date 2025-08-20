@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Header con Logo, Carrito y Buscador</title>
+
+  <!-- Componentes -->
+  <script type="module" src="./acla-logo-identidad.js"></script>
+  <script type="module" src="../carrito-header/acla-carrito-header.js"></script>
+  <script type="module" src="../buscador-nav/acla-buscador-nav.js"></script>
+
+  <!-- Estilos base -->
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 1rem;
+      background-color: #f5f5f5;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .zona-izquierda {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .acciones {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="zona-izquierda">
+      <logo-identidad
+        id="logo"
+        template-url="./logo-identidad.html"
+        estructural-url="./logo-identidad-estructura.css"
+        visual-url="./logo-identidad-visual.css">
+      </logo-identidad>
+
+      <nav>
+        <a href="#">Inicio</a>
+        <a href="#">Productos</a>
+        <a href="#">Contacto</a>
+      </nav>
+    </div>
+
+    <div class="acciones">
+      <buscador-nav
+        id="buscador"
+        template-url="../buscador-nav/buscador-nav.html"
+        estructural-url="../buscador-nav/buscador-nav-estructura.css"
+        visual-url="../buscador-nav/buscador-nav-visual.css">
+      </buscador-nav>
+
+      <carrito-header
+        id="carrito"
+        template-url="../carrito-header/carrito-header.html"
+        estructural-url="../carrito-header/carrito-header-estructura.css"
+        visual-url="../carrito-header/carrito-header-visual.css">
+      </carrito-header>
+    </div>
+  </header>
+
+  <main style="padding: 2rem;">
+    <h2>Contenido principal</h2>
+    <p>Este es un ejemplo de cómo se integran <code>logo-identidad</code>, <code>buscador-nav</code> y <code>carrito-header</code> en un header real.</p>
+  </main>
+
+  <script>
+    const carrito = document.getElementById('carrito');
+    const buscador = document.getElementById('buscador');
+    const logo = document.getElementById('logo');
+
+    carrito.cantidad = 3;
+
+    carrito.addEventListener('carrito-click', e => {
+      console.log('🛒 Carrito clickeado:', e.detail);
+      alert(`Carrito clickeado con ${e.detail.cantidad} ítems`);
+    });
+
+    buscador.addEventListener('busqueda-realizada', e => {
+      console.log('🔍 Búsqueda enviada:', e.detail.termino);
+      alert(`Buscando: ${e.detail.termino}`);
+    });
+
+    logo.addEventListener('logo-click', e => {
+      console.log('🖱️ Logo clickeado:', e.detail);
+      alert(e.detail.mensaje);
+    });
+  </script>
+
+</body>
+</html>

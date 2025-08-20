@@ -1,0 +1,26 @@
+<!-- generado según patrón idioma-selector -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Test redes-sociales</title>
+  <script type="module" src="./acla-redes-sociales.js"></script>
+</head>
+<body>
+  <redes-sociales
+    template-url="./temp-redes-sociales.html"
+    estructural-url="./ces-redes-sociales.css"
+    visual-url="./cmir-redes-sociales.css">
+  </redes-sociales>
+
+  <div id="log" style="margin-top:1rem; font-family:monospace;"></div>
+
+  <script>
+    const redes = document.querySelector('redes-sociales');
+    redes.addEventListener('red-social-click', e => {
+      console.log('🔗 red-social-click:', e.detail);
+      document.getElementById('log').textContent = `[evento] red-social-click: ${e.detail.nombreRed} → ${e.detail.url}`;
+    });
+  </script>
+</body>
+</html>

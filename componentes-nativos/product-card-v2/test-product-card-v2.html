@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Test ProductCardCE</title>
+  <script type="module" src="./product-card-ce-v1.js"></script>
+  <style>
+    body { font-family: sans-serif; padding: 2rem; }
+    h1 { margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Test de Web Component: product-card-ce</h1>
+
+  <!-- Instancia directa del CE -->
+  <product-card-ce></product-card-ce>
+
+  <!-- Listener para validar evento -->
+  <script>
+    document.querySelector('product-card-ce').addEventListener('add-to-cart', (event) => {
+      console.log('Evento recibido:', event.detail);
+    });
+  </script>
+</body>
+</html>

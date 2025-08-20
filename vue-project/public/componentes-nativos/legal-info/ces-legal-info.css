@@ -1,0 +1,8 @@
+.legal-container {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.legal-link {
+  cursor: pointer;
+}

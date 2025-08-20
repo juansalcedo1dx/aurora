@@ -1,0 +1,77 @@
+<!-- generado según patrón idioma-selector -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Footer con redes-sociales</title>
+
+  <!-- Componente redes-sociales -->
+  <script type="module" src="./acla-redes-sociales.js"></script>
+
+  <!-- Estilos base -->
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background-color: #f0f0f0;
+    }
+
+    footer {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 1rem;
+      background-color: #111;
+      color: #eee;
+      font-size: 0.9rem;
+    }
+
+    footer > * {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #log {
+      margin-top: 1rem;
+      font-family: monospace;
+      background: #222;
+      color: #0f0;
+      padding: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <footer>
+    <zf1>© 2025 Juan</zf1>
+    <zf2>Contacto</zf2>
+    <zf3>
+      <redes-sociales
+        id="redes"
+        template-url="./temp-redes-sociales.html"
+        estructural-url="./ces-redes-sociales.css"
+        visual-url="./cmir-redes-sociales.css">
+      </redes-sociales>
+    </zf3>
+    <zf4>Legal</zf4>
+    <zf5>Idioma</zf5>
+  </footer>
+
+  <main style="padding: 2rem;">
+    <h2>Contenido principal</h2>
+    <p>Este es un ejemplo de cómo se integra <code>redes-sociales</code> en el footer real.</p>
+    <div id="log">[log] esperando evento red-social-click...</div>
+  </main>
+
+  <script>
+    const redes = document.getElementById('redes');
+
+    redes.addEventListener('red-social-click', e => {
+      console.log('🔗 red-social-click:', e.detail);
+      document.getElementById('log').textContent =
+        `[evento] red-social-click: ${e.detail.nombreRed} → ${e.detail.url}`;
+    });
+  </script>
+
+</body>
+</html>

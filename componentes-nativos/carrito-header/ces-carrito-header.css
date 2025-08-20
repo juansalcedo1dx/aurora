@@ -1,0 +1,12 @@
+  .carrito {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    user-select: none;
+  } 
+  
+  

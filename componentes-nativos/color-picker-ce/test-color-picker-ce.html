@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prueba ColorPickerCE</title>
+</head>
+<body>
+  <color-picker-ce></color-picker-ce>
+
+  <script type="module">
+    // Clase del componente CE
+    export class ColorPickerCE extends HTMLElement {
+      connectedCallback() {
+        this.innerHTML = `
+          <style>
+            .color-selector button {
+              width: 50px;
+              height: 50px;
+              border: 1px solid #ccc;
+              cursor: pointer;
+              margin: 5px;
+            }
+          </style>
+          <h3>Selector de Color</h3>
+          <div class="color-selector">
+            <button data-color="#FF5733" style="background-color: #FF5733;"></button>
+            <button data-color="#33FF57" style="background-color: #33FF57;"></button>
+            <button data-color="#5733FF" style="background-color: #5733FF;"></button>
+          </div>
+        `;
+
+        this.querySelectorAll('button').forEach(button => {
+          button.addEventListener('click', () => {
+            const selectedColor = button.dataset.color;
+            const evento = new CustomEvent('color-selected', {
+              detail: { color: selectedColor },
+              bubbles: true
+            });
+            this.dispatchEvent(evento);
+          });
+        });
+      }
+    }
+
+    // Registro CE
+    customElements.define('color-picker-ce', ColorPickerCE);
+
+    // Escucha subordinada al evento
+    document.querySelector('color-picker-ce').addEventListener('color-selected', e => {
+      console.log('Color seleccionado:', e.detail.color);
+    });
+  </script>
+</body>
+</html>

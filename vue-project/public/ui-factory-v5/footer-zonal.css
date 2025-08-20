@@ -1,0 +1,11 @@
+/* footer-zonal.css */
+footer {
+    background-color: #f1f3f5;
+  }
+  
+  footer > zh1 { background-color: #ffd6d6; }
+  footer > zh2 { background-color: #d6ffd6; }
+  footer > zh3 { background-color: #d6e0ff; }
+  footer > zh4 { background-color: #fff0d6; }
+  footer > zh5 { background-color: #f0d6ff; }
+  

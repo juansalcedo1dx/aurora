@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Test Logo Identidad</title>
+
+  <!-- Estilos base opcionales -->
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+  </style>
+
+  <!-- Carga del componente -->
+  <script type="module" src="./acla-logo-identidad.js"></script>
+</head>
+<body>
+
+  <!-- Uso del componente -->
+  <logo-identidad
+    template-url="./temp-logo-identidad.html"
+    estructural-url="./ces-logo-identidad.css"
+    visual-url="./cmir-logo-identidad.css">
+  </logo-identidad>
+
+  <!-- Escucha del evento personalizado -->
+  <script>
+    document.querySelector('logo-identidad')?.addEventListener('logo-click', e => {
+      console.log('✅ Evento recibido:', e.detail);
+      alert(e.detail.mensaje);
+    });
+  </script>
+
+</body>
+</html>

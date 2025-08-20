@@ -1,13 +1,34 @@
-<!DOCTYPE html>
-<html lang="">
+<!-- <!DOCTYPE html>
+<html lang="es">
   <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.ico">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vite App</title>
+    <meta charset="UTF-8" />
+    <title>Vue Shell</title>
+    <script type="module" src="public/componentes-nativos/demo-ce/v0/pacla-v0-f-demo-ce.js"></script>
+    <script type="module" src="public/componentes-nativos/formulario-ce.js"></script>
+    <script type="module" src="public/componentes-nativos/color-picker-ce.js"></script>
+    <script type="module" src="public/componentes-nativos/add-to-cart-ce.js"></script>
+    <script type="module" src="public/componentes-nativos/cart-total-ce.js"></script>
+    <script type="module" src="public/componentes-nativos/product-card-v2/product-card-v2.js"></script>
+    <script type="module" src="public/ui-factory-v5/motorCE.js"></script>
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
+    <div id="vue-app"></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vue Shell</title>
+
+    <!-- Carga dinámica de todos los CE -->
+    <script type="module" src="./src/ce-registry.js"></script>
+  </head>
+  <body>
+    <div id="vue-app"></div>
+    <script type="module" src="./src/main.js"></script>
   </body>
 </html>
+

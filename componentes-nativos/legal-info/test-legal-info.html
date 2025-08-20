@@ -1,0 +1,56 @@
+<!-- generado según patrón idioma-selector -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Test legal-info</title>
+
+  <!-- Componente legal-info -->
+  <script type="module" src="./acla-legal-info.js"></script>
+
+  <!-- Estilos externos -->
+  <link rel="stylesheet" href="./ces-legal-info.css">
+  <link rel="stylesheet" href="./cmir-legal-info.css">
+
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f9f9f9;
+      padding: 2rem;
+    }
+
+    #log {
+      margin-top: 2rem;
+      font-family: monospace;
+      background: #222;
+      color: #0f0;
+      padding: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Prueba aislada del componente <code>legal-info</code></h2>
+
+  <legal-info id="legal">
+    <div class="legal-container">
+      <span class="legal-link" data-nombre="Aviso legal" data-url="/aviso-legal">Aviso legal</span>
+      <span class="legal-link" data-nombre="Política de privacidad" data-url="/privacidad">Política de privacidad</span>
+      <span class="legal-link" data-nombre="Términos de uso" data-url="/terminos">Términos de uso</span>
+    </div>
+  </legal-info>
+
+  <div id="log">[log] esperando evento legal-link-click...</div>
+
+  <script>
+    const legal = document.getElementById('legal');
+
+    legal.addEventListener('legal-link-click', e => {
+      console.log('📜 legal-link-click:', e.detail);
+      document.getElementById('log').textContent =
+        `[evento] legal-link-click: ${e.detail.nombreLegal} → ${e.detail.url}`;
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de Componente CartTotalCE</title>
+</head>
+<body>
+
+    <h1>Prueba del Web Component CartTotalCE</h1>
+
+    <p>Este componente debe mostrar el valor de su atributo "total".</p>
+
+    <cart-total-ce total="150.75"></cart-total-ce>
+
+    <script type="module">
+        // La clase de tu Web Component
+        class CartTotalCE extends HTMLElement {
+          static get observedAttributes() {
+            return ['total'];
+          }
+        
+          constructor() {
+            super();
+            this.attachShadow({ mode: 'open' });
+            this.shadowRoot.innerHTML = `
+              <style>
+                div {
+                  font-size: 1.5rem;
+                  font-weight: bold;
+                  color: #2c3e50;
+                }
+              </style>
+              <div id="total-display">Total: $0.00</div>
+            `;
+            this.totalDisplay = this.shadowRoot.getElementById('total-display');
+          }
+        
+          attributeChangedCallback(name, oldValue, newValue) {
+            if (name === 'total') {
+              const formattedTotal = parseFloat(newValue).toFixed(2);
+              this.totalDisplay.textContent = `Total: $${formattedTotal}`;
+            }
+          }
+        }
+        
+        // Registra el nuevo Web Component
+        customElements.define('cart-total-ce', CartTotalCE);
+    </script>
+
+    <hr>
+
+    <h3>Probador de Atributos</h3>
+    <p>Usa este campo para cambiar el valor del atributo "total" en tiempo real.</p>
+    <input type="number" id="totalInput" value="150.75" step="0.01">
+    <button onclick="updateTotal()">Actualizar Total</button>
+
+    <script>
+        function updateTotal() {
+            const inputElement = document.getElementById('totalInput');
+            const totalValue = inputElement.value;
+            const cartTotalCE = document.querySelector('cart-total-ce');
+            
+            // Cambia el atributo del Web Component
+            cartTotalCE.setAttribute('total', totalValue);
+        }
+    </script>
+
+</body>
+</html>

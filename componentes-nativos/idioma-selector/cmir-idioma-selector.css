@@ -1,0 +1,26 @@
+.idioma-selector {
+  color: #f0f0f0;
+  background-color: transparent;
+}
+
+.idioma-selector select {
+  background-color: #222;
+  color: #f0f0f0;
+  border: 1px solid #555;
+  border-radius: 4px;
+}
+.idioma-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.idioma-selector label {
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.idioma-selector select {
+  padding: 0.3rem;
+  font-size: 0.9rem;
+}

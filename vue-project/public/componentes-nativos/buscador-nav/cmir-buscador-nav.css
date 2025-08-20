@@ -1,0 +1,53 @@
+form {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.25rem;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+input[type="text"] {
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  height: 28px;
+  padding: 0 0.5rem;
+  font-size: 0.85rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  background-color: #fff;
+  color: #333;
+  outline: none;
+}
+
+button {
+  flex: 0 0 auto;
+  height: 28px;
+  padding: 0 0.75rem;
+  font-size: 0.85rem;
+  border: none;
+  border-radius: 4px;
+  background-color: #00796b;
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #004d40;
+}

@@ -1,0 +1,11 @@
+/* header-zonal.css */
+header {
+    background-color: #f8f9fa;
+  }
+  
+  header > zh1 { background-color: #d1e7dd; }
+  header > zh2 { background-color: #cff4fc; }
+  header > zh3 { background-color: #fff3cd; }
+  header > zh4 { background-color: #f8d7da; }
+  header > zh5 { background-color: #e2e3e5; }
+  

@@ -1,0 +1,9 @@
+/* generado según patrón idioma-selector */
+a {
+    color: #eee;
+    transition: color 0.3s ease;
+  }
+  a:hover {
+    color: #1da1f2;
+  }
+  

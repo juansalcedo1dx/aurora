@@ -1,0 +1,33 @@
+.carrito {
+    background-color: #f65915; /* Color celeste claro para verificar visualmente */
+    border-radius: 6px;
+    color: #00796b;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+  }
+  
+  .carrito:hover {
+    background-color: #0ef016; /* Cambio al pasar el mouse */
+  }
+  
+  .contador {
+    background-color: #ff5722; /* Naranja intenso */
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 0 2px rgba(0,0,0,0.3);
+    border: 1px solid white;
+  }
+  .contador {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 14px;
+    height: 14px;
+    font-size: 0.65rem;
+   
+    /* display: flex;
+    align-items: center;
+    justify-content: center; */
+  }
+  
+  

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Footer con idioma-selector</title>
+
+  <!-- Componente idioma-selector -->
+  <script type="module" src="./acla-idioma-selector.js"></script>
+
+  <!-- Estilos base -->
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background-color: #f0f0f0;
+    }
+
+    footer {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 1rem;
+      background-color: #111;
+      color: #eee;
+      font-size: 0.9rem;
+    }
+
+    footer > * {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #log {
+      margin-top: 1rem;
+      font-family: monospace;
+      background: #222;
+      color: #0f0;
+      padding: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <footer>
+    <zf1>© 2025 Juan</zf1>
+    <zf2>Contacto</zf2>
+    <zf3>Redes</zf3>
+    <zf4>Legal</zf4>
+    <zf5>
+      <idioma-selector
+        id="idioma"
+        template-url="./temp-idioma-selector.html"
+        estructural-url="./ces-idioma-selector.css"
+        visual-url="./cmir-idioma-selector.css">
+      </idioma-selector>
+    </zf5>
+  </footer>
+
+  <main style="padding: 2rem;">
+    <h2>Contenido principal</h2>
+    <p>Este es un ejemplo de cómo se integra <code>idioma-selector</code> en el footer real.</p>
+    <div id="log">[log] esperando evento idioma-cambiado...</div>
+  </main>
+
+  <script>
+    const idioma = document.getElementById('idioma');
+
+    idioma.addEventListener('idioma-cambiado', e => {
+      console.log('🌐 idioma-cambiado:', e.detail.idioma);
+      document.getElementById('log').textContent = `[evento] idioma-cambiado: ${e.detail.idioma}`;
+    });
+  </script>
+
+</body>
+</html>

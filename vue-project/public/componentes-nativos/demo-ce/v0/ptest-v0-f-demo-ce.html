@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Test CE</title>
+</head>
+<body>
+  <demo-ce></demo-ce>
+
+  <script type="module">
+    class DemoCE extends HTMLElement {
+      connectedCallback() {
+        this.innerHTML = `<button>Emitir evento</button>`
+        this.querySelector('button').addEventListener('click', () => {
+          const evento = new CustomEvent('ce-evento', {
+            detail: { id: 'ce-demo', mensaje: 'Evento CE emitido' }
+          })
+          this.dispatchEvent(evento)
+        })
+      }
+    }
+
+    customElements.define('demo-ce', DemoCE)
+
+    document.querySelector('demo-ce').addEventListener('ce-evento', e => {
+      console.log('✅ Evento recibido:', e.detail)
+    })
+  </script>
+</body>
+</html>

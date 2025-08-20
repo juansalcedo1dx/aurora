@@ -1,0 +1,15 @@
+.idioma-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.idioma-selector label {
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.idioma-selector select {
+  padding: 0.3rem;
+  font-size: 0.9rem;
+}

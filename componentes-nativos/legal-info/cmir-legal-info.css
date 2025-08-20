@@ -1,0 +1,7 @@
+.legal-link {
+  color: #0055aa;
+  text-decoration: underline;
+}
+.legal-link:hover {
+  color: #003377;
+}

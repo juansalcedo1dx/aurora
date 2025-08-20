@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Test Botón Resaltado</title>
+  <script type="module" src="./boton-resaltado.js"></script>
+</head>
+<body>
+
+  <h2>Botón Resaltado</h2>
+
+  <boton-resaltado
+    template-url="./boton-resaltado.html"
+    estructural-url="./boton-resaltado-estructura.css"
+    visual-url="./boton-resaltado-visual.css">
+    Presionar
+  </boton-resaltado>
+
+  <!-- <script>
+    const boton = document.querySelector('boton-resaltado-base');
+    boton.addEventListener('boton-click', e => {
+
+      alert('Botón fue presionado');
+    }); -->
+  </script>
+   <!-- <script>
+    const botonEvento = document.querySelector('boton-evento');
+    botonEvento.addEventListener('boton-click', e => {
+      alert('Evento boton-click recibido: ' + e.detail.mensaje);
+    });
+  </script> -->
+
+
+</body>
+</html>

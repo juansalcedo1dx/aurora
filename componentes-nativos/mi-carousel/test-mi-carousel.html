@@ -1,0 +1,26 @@
+<!-- indexs/test-mi-carousel.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Test Carousel</title>
+</head>
+<body>
+  <mi-carousel
+    template-url="./mi-carousel.html"
+    estructural-url="./carousel-externo.css">
+  </mi-carousel>
+
+  <script type="module">
+    import './mi-carousel.js'; // Asegura que el CE esté definido
+    import { MiCarouselController } from './controladores/mi-carousel-controller.js';
+    import { mockImagenes } from './mocks/mock-carousel-data.js';
+
+    const controlador = new MiCarouselController('mi-carousel', mockImagenes);
+    controlador.iniciar();
+
+    // Exposición opcional para debug
+    window.carouselController = controlador;
+  </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Header con Carrito</title>
+  <script type="module" src="./acla-carrito-header.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 1rem;
+      background-color: #f5f5f5;
+      border-bottom: 1px solid #ddd;
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .acciones {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="#">Inicio</a>
+      <a href="#">Productos</a>
+      <a href="#">Contacto</a>
+    </nav>
+    <div class="acciones">
+      <carrito-header
+        id="carrito"
+        template-url="./temp-carrito-header.html"
+        estructural-url="./ces-carrito-header.css"
+        visual-url="./cmir-carrito-header.css">
+      </carrito-header>
+    </div>
+  </header>
+
+  <main style="padding: 2rem;">
+    <h2>Contenido principal</h2>
+    <p>Este es un ejemplo de cómo se integra el componente <code>carrito-header</code> en un header real.</p>
+  </main>
+
+  <script>
+    const carrito = document.getElementById('carrito');
+
+    // Simulación: actualizar cantidad desde lógica externa
+    carrito.cantidad = 3;
+
+    carrito.addEventListener('carrito-click', e => {
+      console.log('🛒 Carrito clickeado:', e.detail);
+      alert(`Carrito clickeado con ${e.detail.cantidad} ítems`);
+    });
+  </script>
+
+</body>
+</html>

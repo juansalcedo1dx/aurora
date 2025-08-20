@@ -1,0 +1,18 @@
+/* generado según patrón idioma-selector */
+:host {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+  }
+  a {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+  

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Test idioma-selector</title>
+</head>
+<body>
+  <idioma-selector
+    template-url="./temp-idioma-selector.html"
+    estructural-url="./ces-idioma-selector.css"
+    visual-url="./cmir-idioma-selector.css">
+  </idioma-selector>
+
+  <script src="./acla-idioma-selector.js"></script>
+
+  <script>
+    document.querySelector('idioma-selector').addEventListener('idioma-cambiado', e => {
+      console.log('[evento] idioma-cambiado:', e.detail.idioma);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de Componente AddToCartCE</title>
+</head>
+<body>
+
+    <h1>Prueba del Web Component AddToCartCE</h1>
+
+    <p>Haz clic en el botón para ver los datos del evento en la consola.</p>
+
+    <add-to-cart-ce 
+        product-id="prod_test_01" 
+        product-price="45.50">
+    </add-to-cart-ce>
+
+    <script type="module">
+        // La clase de tu Web Component
+        class AddToCartCE extends HTMLElement {
+            connectedCallback() {
+              this.innerHTML = `<button>Añadir al Carrito</button>`;
+          
+              const productId = this.getAttribute('product-id') || 'no-id';
+              const productPrice = parseFloat(this.getAttribute('product-price')) || 0;
+          
+              this.querySelector('button').addEventListener('click', () => {
+                const evento = new CustomEvent('add-to-cart', {
+                  detail: { 
+                    id: productId, 
+                    price: productPrice,
+                    timestamp: Date.now()
+                  },
+                  bubbles: true
+                });
+                this.dispatchEvent(evento);
+              });
+            }
+          }
+        
+        // Registra el nuevo Web Component
+        customElements.define('add-to-cart-ce', AddToCartCE);
+    </script>
+
+    <hr>
+
+    <h3>Registro de Eventos</h3>
+    <ul id="event-log"></ul>
+
+    <script>
+        const log = document.getElementById('event-log');
+
+        // Escuchamos el evento `add-to-cart` en el documento
+        document.addEventListener('add-to-cart', (event) => {
+            console.log('Evento capturado:', event.type, event.detail);
+            
+            const listItem = document.createElement('li');
+            listItem.textContent = `Evento '${event.type}' capturado con los datos: ID=${event.detail.id}, Precio=$${event.detail.price}`;
+            log.appendChild(listItem);
+        });
+    </script>
+
+</body>
+</html>

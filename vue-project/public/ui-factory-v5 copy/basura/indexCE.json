@@ -1,0 +1,11 @@
+{
+    "ce-001": {
+      "nombreCE": "carrito-header",
+      "claseJS": "../componentes-nativos/carrito-header/acla-carrito-header.js",
+      "templateUrl": "../componentes-nativos/carrito-header/temp-carrito-header.html",
+      "visualUrl": "../componentes-nativos/carrito-header/cmir-carrito-header.css"
+    }
+ 
+    
+  }
+ 

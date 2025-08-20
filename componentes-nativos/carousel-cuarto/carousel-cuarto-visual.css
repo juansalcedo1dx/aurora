@@ -1,0 +1,27 @@
+body {
+  background: #fed5c8;
+}
+
+.list li {
+  opacity: 0.25;
+  background: #9C89B8;
+}
+
+.list .act {
+  opacity: 1;
+}
+
+.list .prev,
+.list .next {
+  cursor: pointer;
+}
+
+.list .hide,
+.list .new-next {
+  opacity: 0;
+}
+
+.swipe {
+  background-color: green;
+  opacity: 0;
+}

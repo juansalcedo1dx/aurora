@@ -1,0 +1,30 @@
+/* dashboardLayout.css */
+header {
+    background-color: #ddeeff;
+    padding: 1rem;
+  }
+  
+  main {
+    background-color: #eef7ff;
+    padding: 2rem;
+  }
+  
+  footer {
+    background-color: #334455;
+    color: white;
+    padding: 1rem;
+  }
+  
+  /* Estilos para las zonas zh* */
+  header > zh1, header > zh2, header > zh3,
+  main > zh1, main > zh2, main > zh3,
+  footer > zh1, footer > zh2, footer > zh3 {
+    flex: 1 1 auto;
+    min-width: 120px;
+    padding: 0.5rem;
+    border: 1px solid #999;
+    background-color: #fff;
+    text-align: center;
+    font-weight: bold;
+  }
+  

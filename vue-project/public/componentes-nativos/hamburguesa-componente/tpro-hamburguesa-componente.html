@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Header completo: Hamburguesa, Logo, Perfil, Buscador, Carrito</title>
+
+  <!-- Componentes base -->
+  <script type="module" src="../../bases/base-elemento-interactivo.js"></script>
+
+  <!-- Componentes individuales -->
+  <script type="module" src="./acla-hamburguesa-componente.js"></script>
+  <script type="module" src="../logo-identidad/acla-logo-identidad.js"></script>
+  <script type="module" src="../perfil-header/acla-perfil-header.js"></script>
+  <script type="module" src="../buscador-nav/acla-buscador-nav.js"></script>
+  <script type="module" src="../carrito-header/acla-carrito-header.js"></script>
+
+  <!-- Estilos base -->
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+    }
+
+    header {
+      /* display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 1rem;
+      background-color: #f5f5f5;
+      border-bottom: 1px solid #ddd; */
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      padding: 0.5rem 1rem;
+      gap: 1rem;
+      flex-wrap: nowrap;
+    }
+
+    .zona-izquierda {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .acciones {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header principal -->
+  <header>
+    <div class="zona-izquierda">
+      <hamburguesa-componente
+        template-url="./temp-hamburguesa-componente.html"
+        estructural-url="./ces-hamburguesa-componente.css"
+        visual-url="./cmir-hamburguesa-componente.css">
+      </hamburguesa-componente>
+
+      <logo-identidad
+        id="logo"
+        template-url="../logo-identidad/temp-logo-identidad.html"
+        estructural-url="../logo-identidad/ces-logo-identidad.css"
+        visual-url="../logo-identidad/cmir-logo-identidad.css">
+      </logo-identidad>
+    </div>
+
+    <div class="acciones">
+      <perfil-header
+        id="perfil"
+        template-url="../perfil-header/temp-perfil-header.html"
+        estructural-url="../perfil-header/ces-perfil-header.css"
+        visual-url="../perfil-header/cmir-perfil-header.css">
+      </perfil-header>
+
+      <buscador-nav
+        id="buscador"
+        template-url="../buscador-nav/temp-buscador-nav.html"
+        estructural-url="../buscador-nav/ces-buscador-nav.css"
+        visual-url="../buscador-nav/cmir-buscador-nav.css">
+      </buscador-nav>
+
+      <carrito-header
+        id="carrito"
+        template-url="../carrito-header/temp-carrito-header.html"
+        estructural-url="../carrito-header/ces-carrito-header.css"
+        visual-url="../carrito-header/cmir-carrito-header.css">
+      </carrito-header>
+    </div>
+  </header>
+
+  <!-- <main style="padding: 2rem;">
+    <h2>Contenido principal</h2>
+    <p>Este es un ejemplo de cómo se integran <code>hamburguesa-componente</code>, <code>logo-identidad</code>, <code>perfil-header</code>, <code>buscador-nav</code> y <code>carrito-header</code> en un entorno real.</p>
+  </main> -->
+
+  <script>
+    const carrito = document.getElementById('carrito');
+    const buscador = document.getElementById('buscador');
+    const logo = document.getElementById('logo');
+    const perfil = document.getElementById('perfil');
+
+    carrito.cantidad = 3;
+
+    carrito.addEventListener('carrito-click', e => {
+      console.log('🛒 Carrito clickeado:', e.detail);
+      alert(`Carrito clickeado con ${e.detail.cantidad} ítems`);
+    });
+
+    buscador.addEventListener('busqueda-realizada', e => {
+      console.log('🔍 Búsqueda enviada:', e.detail.termino);
+      alert(`Buscando: ${e.detail.termino}`);
+    });
+
+    logo.addEventListener('logo-click', e => {
+      console.log('🖱️ Logo clickeado:', e.detail);
+      alert(e.detail.mensaje);
+    });
+
+    perfil.addEventListener('perfil-click', e => {
+      console.log('👤 Perfil clickeado:', e.detail);
+      alert(`Perfil: ${e.detail.usuario}`);
+    });
+  </script>
+
+</body>
+</html>

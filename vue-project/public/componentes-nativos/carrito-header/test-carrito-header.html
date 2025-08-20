@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Test Carrito Header</title>
+  <script type="module" src="./acla-carrito-header.js"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 2rem;
+    }
+    .panel {
+      margin-top: 1rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    button {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🔧 Test: carrito-header</h2>
+
+  <carrito-header
+    id="carrito"
+    template-url="./temp-carrito-header.html"
+    estructural-url="./ces-carrito-header.css"
+    visual-url="./cmir-carrito-header.css">
+  </carrito-header>
+
+  <div class="panel">
+    <button onclick="modificarCantidad(1)">➕ Agregar</button>
+    <button onclick="modificarCantidad(-1)">➖ Quitar</button>
+    <span id="estado">Cantidad actual: 0</span>
+  </div>
+
+  <script>
+    const carrito = document.getElementById('carrito');
+    const estado = document.getElementById('estado');
+
+    function modificarCantidad(delta) {
+      carrito.cantidad = Math.max(0, carrito.cantidad + delta);
+      estado.textContent = `Cantidad actual: ${carrito.cantidad}`;
+    }
+
+    carrito.addEventListener('carrito-click', e => {
+      console.log('🛒 Evento carrito-click:', e.detail);
+      alert(`Carrito clickeado con ${e.detail.cantidad} ítems`);
+    });
+  </script>
+
+</body>
+</html>

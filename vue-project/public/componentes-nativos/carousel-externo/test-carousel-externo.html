@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Prueba Carousel</title>
+  <script type="module" src="./mi-carousel-externo.js"></script>
+</head>
+<body>
+  <mi-carousel
+    template-url="./carousel-externo.html"
+    stylesheet-url="./carousel-externo.css"
+  ></mi-carousel>
+
+  <script type="module">
+     import './mi-carousel-externo.js';
+    const carousel = document.querySelector('mi-carousel');
+    carousel.data = [
+      { id: 1, contenido: 'Elemento 1' },
+      { id: 2, contenido: 'Elemento 2' },
+      { id: 3, contenido: 'Elemento 3' },
+      { id: 4, contenido: 'Elemento 4' },
+      { id: 5, contenido: 'Elemento 5' }
+    ];
+  </script>
+</body>
+</html>

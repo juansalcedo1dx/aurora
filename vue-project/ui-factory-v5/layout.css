@@ -1,0 +1,70 @@
+/* layout.css con stickyfooter */
+/* Normaliza el box model */
+/* layout.css */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* El body ocupa toda la pantalla */
+html, body {
+  height: 100%;
+}
+
+/* Estructura vertical */
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* El main crece para empujar el footer al final */
+main {
+  flex: 1;
+}
+
+/* Layout base para las secciones */
+header, main, footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+
+header, main {
+  border-bottom: 2px solid #ccc;
+}
+
+header > zh1, header > zh2, header > zh3, header > zh4, header > zh5,
+main > zh1, main > zh2, main > zh3, main > zh4, main > zh5,
+footer > zh1, footer > zh2, footer > zh3, footer > zh4, footer > zh5 {
+  flex: 1 1 auto;
+  min-width: 120px;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+}
+
+/* ======= DESKTOP (≥1024px) ======= */
+@media (min-width: 1024px) {
+  header, main, footer {
+    flex-wrap: nowrap;
+  }
+
+  header > *, main > *, footer > * {
+    flex: 1 1 0;
+  }
+}
+
+/* ======= TABLET (600px – 1023px) ======= */
+@media (min-width: 600px) and (max-width: 1023px) {
+  header > *, main > *, footer > * {
+    flex: 1 1 45%; /* 2 columnas */
+  }
+}
+
+/* ======= CELULAR (≤599px) ======= */
+@media (max-width: 599px) {
+  header > *, main > *, footer > * {
+    flex: 1 1 100%; /* 1 columna */
+  }
+}

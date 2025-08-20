@@ -1,0 +1,82 @@
+<!-- generado según patrón idioma-selector -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Footer con legal-info</title>
+
+  <!-- Componente legal-info -->
+  <script type="module" src="./acla-legal-info.js"></script>
+
+  <!-- Estilos base -->
+  <link rel="stylesheet" href="./ces-legal-info.css">
+  <link rel="stylesheet" href="./cmir-legal-info.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background-color: #f0f0f0;
+    }
+
+    footer {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 1rem;
+      background-color: #111;
+      color: #eee;
+      font-size: 0.9rem;
+    }
+
+    footer > * {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #log {
+      margin-top: 1rem;
+      font-family: monospace;
+      background: #222;
+      color: #0f0;
+      padding: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <footer>
+    <zf1>© 2025 Juan</zf1>
+    <zf2>Contacto</zf2>
+    <zf3>Redes</zf3>
+    <zf4>
+      <legal-info
+        id="legal"
+        template-url="./temp-legal-info.html"
+        estructural-url="./ces-legal-info.css"
+        visual-url="./cmir-legal-info.css">
+      </legal-info>
+    </zf4>
+    
+    
+    <zf5>Idioma</zf5>
+  </footer>
+
+  <main style="padding: 2rem;">
+    <h2>Contenido principal</h2>
+    <p>Este es un ejemplo de cómo se integra <code>legal-info</code> en el footer real.</p>
+    <div id="log">[log] esperando evento legal-link-click...</div>
+  </main>
+
+  <script>
+    const legal = document.getElementById('legal');
+
+    legal.addEventListener('legal-link-click', e => {
+      console.log('📜 legal-link-click:', e.detail);
+      document.getElementById('log').textContent =
+        `[evento] legal-link-click: ${e.detail.nombreLegal} → ${e.detail.url}`;
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+.boton {
+    background-color: rgb(20, 220, 33);
+    color: white;
+  }
+  
+  .boton:hover {
+    background-color: darkred;
+  }
+  

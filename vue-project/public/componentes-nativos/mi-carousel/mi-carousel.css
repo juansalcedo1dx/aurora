@@ -1,0 +1,52 @@
+.carousel {
+  display: grid;
+  grid-template-areas:
+    "imagen"
+    "texto"
+    "controles";
+  gap: 1rem;
+  justify-items: center;
+  text-align: center;
+  max-width: 400px;
+  margin: auto;
+  font-family: sans-serif;
+}
+
+.carousel img {
+  grid-area: imagen;
+  width: 100%;
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.carousel figcaption {
+  grid-area: texto;
+}
+
+.carousel .controles {
+  grid-area: controles;
+  display: flex;
+  gap: 1rem;
+}
+
+.carousel button {
+  padding: 0.5rem 1rem;
+  font-size: 1.5rem;
+  cursor: pointer;
+  border: none;
+  background-color: #333;
+  color: white;
+  border-radius: 0.5rem;
+  transition: background-color 0.3s;
+}
+
+.carousel button:hover {
+  background-color: #555;
+}
+
+.carousel a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: #0077cc;
+  text-decoration: none;
+}
